@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linguistic — UX Case Study · Arul K Murthy</title>
+  <meta name="description" content="A one-week, research-led concept for adult language learners: a progress measure that reports what you can actually do, not how often you showed up, and doesn't punish a break. Eight research papers, six learner accounts, seven screens.">
+  <meta name="author" content="Arul K Murthy">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Additive rules for this page only. Uses the site's tokens; nothing in styles.css is overridden. -->
+  <style>
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+    .trio .card h3 { font-size: 1.05rem; }
+    .trio .card p { color: var(--muted); font-size: 0.98rem; }
+
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 36px; counter-reset: st; }
+    .steps li { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 20px; counter-increment: st; font-size: 0.95rem; color: var(--muted); }
+    .steps li::before { content: "0" counter(st); display: block; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px; }
+    .steps strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); margin-bottom: 6px; }
+    .steps li.key { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    .callout { margin-top: 36px; padding-left: 22px; border-left: 3px solid var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.45; max-width: 46ch; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
+    .stats.four { grid-template-columns: repeat(4, 1fr); }
+    .stat { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; }
+    .stat .n { font-family: var(--font-display); font-weight: 800; font-size: 2.3rem; line-height: 1; letter-spacing: -0.02em; }
+    .stat .n.neg { color: var(--con); }
+    .stat .l { display: block; margin-top: 10px; font-size: 0.95rem; color: var(--muted); }
+    .stat .tag { display: block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+
+    .pull { margin: 40px 0 0; padding: 30px 34px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); max-width: 720px; }
+    .pull p { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.35; }
+    .pull footer { border: 0; padding: 0; margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
+
+    .persona h3 { margin-bottom: 4px; }
+    .persona .who { font-size: 0.92rem; color: var(--muted); margin-bottom: 18px; }
+    .persona dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    .persona dd { font-size: 0.97rem; margin-bottom: 16px; }
+    .persona .src { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--hairline); padding-top: 12px; }
+
+    .six { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; counter-reset: six; }
+    .six li { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; counter-increment: six; font-size: 0.97rem; color: var(--muted); }
+    .six li::before { content: "0" counter(six); display: block; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px; }
+    .six strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); margin-bottom: 6px; }
+
+    .screen { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 30px; }
+    .screen figure { margin: 0; }
+    .screen figure img { border: 1px solid var(--hairline); box-shadow: none; border-radius: 10px; }
+    .screen-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; margin-bottom: 14px; }
+    .screen-head h3 { margin: 0; }
+    .screen p + p { margin-top: 0.9em; }
+    .screen .absent { margin-top: 16px; font-size: 0.92rem; color: var(--muted); border-top: 1px solid var(--hairline); padding-top: 12px; }
+    .screen .absent strong { color: var(--ink); font-weight: 600; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; }
+    .pair .card figure { margin: 0 0 20px; max-width: 280px; }
+    .pair .card figure img { border: 1px solid var(--hairline); box-shadow: none; border-radius: 10px; }
+
+    .refs { list-style: none; margin-top: 18px; }
+    .refs li { font-size: 0.9rem; color: var(--muted); padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+    .refs li:last-child { border-bottom: none; }
+
+    .verdict.compact th, .verdict.compact td { white-space: normal; padding-right: 12px; }
+    .verdict.compact td:first-child { white-space: normal; }
+    .chip-ev { background: var(--pro-bg); color: var(--pro); }
+
+    @media (max-width: 1000px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .six, .stats.four { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 799.98px) {
+      .trio, .stats, .pair { grid-template-columns: 1fr; }
+      .screen { grid-template-columns: 1fr; gap: 24px; }
+      .screen figure, .pair .card figure { max-width: 280px; margin-left: auto; margin-right: auto; }
+      .screen > div { order: -1; }
+      .verdict.compact { min-width: 0; }
+      .verdict-scroll { overflow-x: auto; }
+      .pull { padding: 24px; }
+    }
+    @media (max-width: 560px) {
+      .steps, .six, .stats.four { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-name" href="index.html">Arul K Murthy</a>
+    <ul class="nav-links">
+      <li><a href="index.html#work" aria-current="page">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero wrap" style="padding-bottom:56px;">
+    <span class="eyebrow">Case study · Language learning · One-week solo project</span>
+    <h1 style="max-width:22ch;font-size:clamp(2rem,4.6vw,3.2rem);">Linguistic: Measuring what learners can <em>actually do</em>, not how often they showed up.</h1>
+    <p class="lede">A progress system for adults learning a language on their own. It reports ability instead of attendance, and it never makes you feel bad for taking a break.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#screens">See the seven screens</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/shorts/cBKGLUDxAOw" target="_blank" rel="noopener noreferrer">Watch the 60-second pitch</a>
+    </div>
+    <p class="muted" style="margin-top:16px;font-size:0.9rem;max-width:62ch;">The pitch video uses the project’s working title, Honest Progress. That name now belongs to the progress measure at the heart of it.</p>
+    <div class="meta-row">
+      <span><strong>Role</strong> — Solo: research, synthesis, wireframes</span>
+      <span><strong>Research</strong> — 8 research papers · 6 learner accounts</span>
+      <span><strong>Output</strong> — 7 wireframe screens, not built</span>
+      <span><strong>Disclosure</strong> — I am participant six</span>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="card summary">
+      <span class="eyebrow summary-head">Summary</span>
+      <dl>
+        <div>
+          <dt>The problem</dt>
+          <dd>Language apps measure attendance precisely (streaks, points, levels that can only go up) and ability not at all. When a learner’s real goal falls through, nothing on the dashboard changes.</dd>
+        </div>
+        <div>
+          <dt>My role</dt>
+          <dd>Solo, over one week: desk research across eight papers, six learner accounts (one of them mine), synthesis, two personas and seven wireframe screens.</dd>
+        </div>
+        <div>
+          <dt>The solution</dt>
+          <dd>Honest Progress: twelve real situations, each held as Can, Shaky or Can’t and free to move in both directions. The goal you declare decides which twelve.</dd>
+        </div>
+        <div>
+          <dt>The honest caveat</dt>
+          <dd>Six participants, one of them me, and four of six used the same app. No part of the concept has been tested with users, and the assessment it depends on is specified in principle only.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">01 — Problem</span>
+      <h2>Everyone measures attendance. Nobody measures ability.</h2>
+      <div class="trio">
+        <div class="card">
+          <h3>The learners</h3>
+          <p>Adults learning a second or third language alone, usually for a real reason (a move, a job or family) and with nobody to speak it with.</p>
+        </div>
+        <div class="card">
+          <h3>The category</h3>
+          <p>Consumer language apps, saturated with reward loops: streaks, points, leagues and levels, every one of which can only ever increase.</p>
+        </div>
+        <div class="card">
+          <h3>What it produces</h3>
+          <p>Learners who can report their attendance to the day and can’t say what they’re able to do.</p>
+        </div>
+      </div>
+      <div class="prose" style="margin-top:32px;">
+        <p><strong>Disclosure:</strong> this project began with my own usage data, 1,500+ days across three languages, and I’m one of the six participants. I declared that rather than hiding it. Every screen below is tagged <span class="chip chip-ev">Evidenced</span> where a participant produced the requirement, or <span class="chip chip-neutral">Proposed</span> where I inferred it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">02 — Where it breaks</span>
+      <h2>The streak isn’t the problem. The missing goal underneath it is.</h2>
+      <ol class="steps">
+        <li><strong>The goal</strong>A master’s place, a posting abroad, a certification date.</li>
+        <li><strong>The accountability</strong>Genuinely useful. Participants called it accountability.</li>
+        <li><strong>The collapse</strong>The admission falls through, the plan changes, the deadline passes.</li>
+        <li class="key"><strong>The missed signal</strong>Nothing changes. The dashboard reads the same before and after.</li>
+        <li><strong>The behaviour</strong>A habit of progress turns into a habit of protecting assumed progress.</li>
+      </ol>
+      <div class="card-grid" style="margin-top:32px;">
+        <div class="card">
+          <h3>Where it happened</h3>
+          <p class="muted">A.R.’s move to France didn’t happen, and his French decayed without anything recording it. D.T. had a live certification goal the product had no field for. A.S. kept opening the app after interest in the language had gone.</p>
+        </div>
+        <div class="card">
+          <h3>Dated versus continuous goals</h3>
+          <p class="muted">Every participant with a dated goal churned or decayed once the date passed. The one with a recurring need sustained a decade, through a multi-year break.</p>
+        </div>
+      </div>
+      <p class="callout">Step four is the brief. Every screen in this project exists so the system can’t miss that moment.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">03 — Research · Literature</span>
+      <h2>Gamification works. Then it stops. Then it reverses.</h2>
+      <div class="stats">
+        <div class="stat"><span class="n">+1.57</span><span class="l">Large positive effect, for interventions under one week</span></div>
+        <div class="stat"><span class="n">+0.30</span><span class="l">Small positive effect, for interventions up to 20 weeks</span></div>
+        <div class="stat"><span class="n neg">−0.20</span><span class="l">Negative effect across years: the gamified group does worse than control</span></div>
+      </div>
+      <p class="small-note" style="margin-top:14px;font-size:0.88rem;color:var(--muted);">Effect sizes from Kim &amp; Castelli (2021), a meta-analysis of gamified interventions in education.</p>
+
+      <div class="card" style="margin-top:32px;">
+        <div class="verdict-scroll">
+          <table class="verdict compact">
+            <thead>
+              <tr><th>Source</th><th>What it found</th><th>Why it matters here</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kim &amp; Castelli 2021<br><span class="muted" style="font-weight:400;font-size:0.88rem;">Meta-analysis · grand effect d = 0.48</span></td><td>The effect inverts as interventions run longer.</td><td>It compares across studies, not within learners, so it suggests decay rather than proving it. That’s enough to retire the assumption that rewards are free upside.</td></tr>
+              <tr><td>Mekler et al. 2017<br><span class="muted" style="font-weight:400;font-size:0.88rem;">Controlled experiment</span></td><td>Points, levels and leaderboards raised output; competence and intrinsic motivation didn’t change.</td><td>Activity and capability are separable, and reward mechanics move only one of them.</td></tr>
+              <tr><td>Li, Hew &amp; Du 2024<br><span class="muted" style="font-weight:400;font-size:0.88rem;">Meta-analysis</span></td><td>Intrinsic motivation, autonomy and relatedness rise; the effect on perceived competence is minimal.</td><td>Rewards made learners feel far more connected and somewhat more autonomous; their sense of competence barely moved. And none of it measured what they could actually do.</td></tr>
+              <tr><td>Peters, Calvo &amp; Ryan 2018<br><span class="muted" style="font-weight:400;font-size:0.88rem;">The METUX model</span></td><td>A product can satisfy psychological needs at one level of experience and frustrate them at another.</td><td>It gave me the audit structure: language apps satisfy at the interface and task levels, and frustrate at the behaviour and life levels.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">04 — Research · Six learners</span>
+      <h2>App learners answer in time. Classroom learners answer in situations.</h2>
+      <div class="prose"><p>Four of the six never reached conversation. Accounts are initialised and published with each participant’s consent.</p></div>
+      <div class="card" style="margin-top:32px;">
+        <div class="verdict-scroll">
+          <table class="verdict compact">
+            <thead>
+              <tr><th>Learner</th><th>Method</th><th>Outcome</th><th>How they described their own ability</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Me</td><td>App · 3 languages</td><td><span class="chip chip-con">No conversation</span></td><td>“1,500 days”</td></tr>
+              <tr><td>A.S.</td><td>App</td><td><span class="chip chip-con">Interest ended; use continued</span></td><td>“500+ day streak”</td></tr>
+              <tr><td>D.T.</td><td>App, then switched tools</td><td><span class="chip chip-mixed">Left for structure</span></td><td>Certification levels: N2, N3</td></tr>
+              <tr><td>K.V.</td><td>App · 4 weeks</td><td><span class="chip chip-con">Basic words only</span></td><td>“4 weeks”</td></tr>
+              <tr><td>A.R.</td><td>Classroom · 6 months</td><td><span class="chip chip-mixed">Reached conversation, then decayed</span></td><td>“Simple questions yes, complex questions no”</td></tr>
+              <tr><td>S.P.</td><td>Classroom + daily necessity</td><td><span class="chip chip-pro">Sustained across a decade</span></td><td>“Ask for what I need without things getting complicated”</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="prose" style="margin-top:28px;">
+        <p>Nobody who reached conversation described their ability as a number. Nobody who didn’t described it any other way. The vocabulary tracks the outcome exactly, and no product in the study ever asked the question that produces the second kind of answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">05 — Research · Self-study</span>
+      <h2>Three languages were three restarts. Only the counter carried forward.</h2>
+      <div class="prose">
+        <p>French for six months, German for a year, then Dutch. Nothing about one transfers to the next, so each switch restarted the actual learning. The streak didn’t restart, because it never measured the language. It measured attendance, and attendance doesn’t care which language it is. The signal survived a complete change of subject twice without registering anything.</p>
+      </div>
+      <blockquote class="pull">
+        <p>“If I cannot track the effort, then what was the effort for?”</p>
+        <footer>My own note, on feeling gutted when a 450+ day streak reset to zero during recovery from eye surgery.</footer>
+      </blockquote>
+      <div class="stats four">
+        <div class="stat"><span class="n">1,500+</span><span class="l">Days of use</span></div>
+        <div class="stat"><span class="n">3</span><span class="l">Languages, one after another</span></div>
+        <div class="stat"><span class="n">200+</span><span class="l">Days completed in under two minutes</span><span class="tag">Self-reported floor</span></div>
+        <div class="stat"><span class="n neg">0</span><span class="l">Conversations held in any of the three</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">06 — Personas</span>
+      <h2>Two learners the category can’t tell apart</h2>
+      <div class="prose"><p>Both are composites drawn from the six accounts, not invented. They open the same app, produce the same daily numbers, and need opposite things from it.</p></div>
+      <div class="card-grid" style="margin-top:32px;">
+        <div class="card persona">
+          <span class="chip chip-mine" style="display:inline-block;margin-bottom:14px;">Primary</span>
+          <h3>The learner with a deadline</h3>
+          <p class="who">Mid-twenties to thirties · a certification, a move or a job offer with a date on it · studying alone, often two hours a day</p>
+          <dl>
+            <dt>What they want</dt><dd>To know whether they’ll actually be ready by the date, and to be told early if they won’t.</dd>
+            <dt>What they get instead</dt><dd>No field for their goal, a session length set by subscription pricing, and a number that rises whether or not they’re on track.</dd>
+            <dt>Why they’d adopt this</dt><dd>It answers the question they’re actually asking: what can I handle unassisted, and what’s still missing?</dd>
+          </dl>
+          <p class="src">Drawn from D.T. (JLPT N2/N3 for work in Japan) and A.R. (certification for a move to France).</p>
+        </div>
+        <div class="card persona">
+          <span class="chip chip-neutral" style="display:inline-block;margin-bottom:14px;">Secondary</span>
+          <h3>The learner whose reason has gone</h3>
+          <p class="who">Long-tenured · the original goal collapsed months or years ago · still opening the app most days, often for under two minutes</p>
+          <dl>
+            <dt>What they want</dt><dd>Not to have wasted the time. The counter is the only evidence they have that the effort happened.</dd>
+            <dt>What they get instead</dt><dd>A system that records maintenance and learning identically, and punishes an absence the same way it punishes abandonment.</dd>
+            <dt>Why they’d adopt this</dt><dd>It notices the plateau and asks a question instead of congratulating them, and it never takes accumulated worth away for a break.</dd>
+          </dl>
+          <p class="src">Drawn from A.S. (500+ day streak after interest ended) and my own 1,500 days across three languages.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">07 — Challenge</span>
+      <h2>The system can’t tell whether a goal is still there</h2>
+      <div class="prose">
+        <p>Both personas produce identical data: the same streak, the same session count, the same completion rate. One is on track for an exam; the other has had no reason to learn the language for two years. No consumer product tells them apart, because every signal it collects measures attendance, and attendance is the one thing the two have in common.</p>
+        <p>The gap isn’t motivation. It’s the absence of any signal that changes when the reason for learning disappears.</p>
+      </div>
+      <p class="callout">Why it persists: an honest capability signal will sometimes tell a learner this product can’t get them where they’re going. The correct output is occasionally “leave”, and a business funded by daily engagement can’t build that.</p>
+
+      <h3 style="margin-top:48px;">What the design must do</h3>
+      <ol class="six">
+        <li><strong>Accept a real goal</strong>An external standard and a date, as structured input.</li>
+        <li><strong>Report ability, not attendance</strong>Situations handled unassisted, able to move either way.</li>
+        <li><strong>Remove everything copyable</strong>Production can’t be measured under cued conditions.</li>
+        <li><strong>Vary the speaker</strong>Unfamiliar accents, normal speed, an off-script turn.</li>
+        <li><strong>Notice a plateau</strong>Flat capability under high activity must raise a question.</li>
+        <li><strong>Survive an absence</strong>Return without penalty, with untested state marked as estimated.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">08 — Concept</span>
+      <h2>Honest Progress: a situation-based measure of what you can actually do</h2>
+      <div class="prose">
+        <p>Progress isn’t a number that rises. It’s a standing set of twelve real situations, each held as Can, Shaky or Can’t, re-estimated continuously and free to move in both directions. The goal you declare decides which twelve. Each feature traces back to something that went wrong for a participant.</p>
+      </div>
+      <div class="card" style="margin-top:32px;">
+        <div class="verdict-scroll">
+          <table class="verdict compact">
+            <thead>
+              <tr><th>What went wrong</th><th>Who</th><th>Theory it draws on</th><th>Feature</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The counter survived three language switches and a dead goal</td><td>Me</td><td>Ryan &amp; Deci: introjected regulation</td><td>A situation set instead of a count. Each situation can be lost.</td></tr>
+              <tr><td>A certification target had nowhere to be entered</td><td>D.T.</td><td>Nicholson: choice as participant-set goals</td><td>Goal declaration that resolves into the situations that standard requires.</td></tr>
+              <tr><td>Conversational in Chennai; broke on native accents in France</td><td>A.R.</td><td>Bjork: cued practice builds recognition only</td><td>Named, placed speakers at normal speed, with nothing on screen to imitate.</td></tr>
+              <tr><td>A multi-year break, resumed at a higher level, nothing lost</td><td>S.P.</td><td>Nicholson: play is optional by definition</td><td>Re-entry with no reset and no repair currency; stale state marked as estimated.</td></tr>
+              <tr><td>A 450+ day count zeroed during recovery from eye surgery</td><td>Me</td><td>Kluger &amp; DeNisi: feedback aimed at the task, not the self</td><td>An absence costs accuracy, never accumulated worth.</td></tr>
+              <tr><td>Kept returning to the app after interest in the language had gone</td><td>A.S.</td><td>METUX: need frustration at the behaviour level</td><td>A plateau check that asks whether the reason for learning has changed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens">
+    <div class="wrap">
+      <span class="eyebrow">09 — How it works</span>
+      <h2>Seven screens, each tagged by where it came from</h2>
+      <div class="prose">
+        <p><span class="chip chip-ev">Evidenced</span> means a participant produced the requirement. <span class="chip chip-neutral">Proposed</span> means I inferred it. Six of the seven are evidenced.</p>
+      </div>
+
+      <h3 style="margin-top:44px;">Setting up, and seeing where you actually are</h3>
+
+      <article class="card screen">
+        <figure><img src="img/li-1a-goal.webp" width="760" height="1655" loading="lazy" alt="Goal declaration screen for German: Goethe-Zertifikat B1 entered as the external standard and March 2027 as the sitting, followed by the twelve situations that standard implies and a button to use these twelve situations."></figure>
+        <div>
+          <div class="screen-head"><h3>1a · Goal declaration</h3><span class="chip chip-ev">Evidenced</span></div>
+          <p>An external standard and a date, entered as structured input. The output is the twelve situations that standard implies: <strong>not a countdown and not a daily target.</strong> A countdown makes the date the object of attention; the list makes capability the object of attention.</p>
+          <p class="absent"><strong>Absent by design:</strong> a time-per-day pledge, a difficulty setting, a notification opt-in.</p>
+        </div>
+      </article>
+
+      <article class="card screen">
+        <figure><img src="img/li-1b-state.webp" width="760" height="1655" loading="lazy" alt="State view: 'Right now you can handle 4 of 12 situations unassisted', with situations grouped under Can and Shaky, each marked by a filled or half-filled square, and one row noting it moved down from Can two weeks ago."></figure>
+        <div>
+          <div class="screen-head"><h3>1b · State view</h3><span class="chip chip-ev">Evidenced</span></div>
+          <p>Twelve situations as Can, Shaky or Can’t. The markers use shape and fill rather than colour, so they stay legible to a colour-blind reader and on a photocopy.</p>
+          <p>One row reads <em>↓ moved from Can, 2 weeks ago</em>. <strong>Without that line this is a checklist; with it, capability is something that can go down.</strong></p>
+          <p class="absent"><strong>Absent by design:</strong> streak, percentage, level, XP.</p>
+        </div>
+      </article>
+
+      <h3 style="margin-top:56px;">A session, with nothing to imitate</h3>
+
+      <article class="card screen">
+        <figure><img src="img/li-1c-session.webp" width="760" height="1655" loading="lazy" alt="Session screen: 'You're at a pharmacy. You need something for a headache.' Speaker Marta, 34, Munich, speaks at normal speed. A waveform with a Play again link, an empty middle, a Hold to reply microphone button and an 'I don't know how to say this' link."></figure>
+        <div>
+          <div class="screen-head"><h3>1c · A session</h3><span class="chip chip-ev">Evidenced</span></div>
+          <p>You’re at a pharmacy and need something for a headache. The speaker is named and placed (Marta, 34, Munich, at normal speed) because an unnamed neutral voice trains a learner for a person who doesn’t exist. That requirement came from A.R., who was conversational in Chennai and broke on French accents on arrival.</p>
+          <p><strong>The middle of the screen is deliberately empty.</strong> No text to copy, no options to pick, nothing to imitate. A transcript, a word bank or four tiles would let the learner recognise instead of produce, and recognition is exactly what fails the moment a real speaker goes off script.</p>
+          <p><em>I don’t know how to say this</em> is an exit, not a hint: it ends the turn and records it without supplying the phrase. In the next state, Marta answers <em lang="de">Tabletten oder flüssig?</em> and the mic returns. That off-script turn is what separates this from a pronunciation drill.</p>
+        </div>
+      </article>
+
+      <h3 style="margin-top:56px;">Delivering a decrease, two versions</h3>
+      <div class="prose" style="margin-top:8px;"><p>The same state change, written honestly and written cushioned.</p></div>
+
+      <div class="pair">
+        <article class="card">
+          <figure><img src="img/li-1d-decrease-honest.webp" width="760" height="1655" loading="lazy" alt="Honest decrease: 'Making a phone call', Can to Shaky. 'You handled the booking, but not the change of time. Unscripted turns are where this one slips.' Two equal-weight buttons: Try it again now, and Leave it for later."></figure>
+          <div class="screen-head"><h3>1d · Decrease, honest</h3><span class="chip chip-ev">Evidenced</span></div>
+          <p>Can → Shaky, explained in terms of <strong>the task, not the person.</strong> Both actions carry equal weight: making retry the loud primary would rebuild the compulsion this project argues against. Kluger &amp; DeNisi: feedback that pulls attention to the self degrades performance; feedback about the task doesn’t.</p>
+        </article>
+        <article class="card">
+          <figure><img src="img/li-1e-decrease-cushioned.webp" width="760" height="1655" loading="lazy" alt="Cushioned decrease: the same Can to Shaky change, with 'Don't worry — this happens to everyone' reassurance, a second paragraph addressing the person, a prominent Let's fix it now button and a small Maybe later text link."></figure>
+          <div class="screen-head"><h3>1e · Decrease, cushioned</h3><span class="chip chip-neutral">Proposed</span></div>
+          <p>Same skeleton, three changes: reassurance copy, a second paragraph addressing the person, and retry as the loud primary while <em>Maybe later</em> drops to a text link. <strong>It will test better on immediate sentiment.</strong></p>
+          <p style="margin-top:0.9em;">I show it beside 1d on purpose. The trade-off is real, and it isn’t one I should settle alone.</p>
+        </article>
+      </div>
+
+      <h3 style="margin-top:56px;">Naming a plateau, and coming back without punishment</h3>
+      <div class="prose" style="margin-top:8px;"><p>The two moments no consumer language product currently has.</p></div>
+
+      <article class="card screen">
+        <figure><img src="img/li-1f-plateau.webp" width="760" height="1653" loading="lazy" alt="Plateau screen: 'Nothing has changed in 8 weeks. You've practised 34 times. Your 12 situations are where they were in June.' The question 'Has something changed about why you're learning?' with three answers: My goal changed; I've been maintaining, not learning; Nothing's changed — I want to push harder."></figure>
+        <div>
+          <div class="screen-head"><h3>1f · Nothing has moved</h3><span class="chip chip-ev">Evidenced</span></div>
+          <p>34 sessions; twelve situations exactly where they were in June. High activity and flat capability, stated side by side.</p>
+          <p><strong>A question, not a diagnosis:</strong> the system saw the flatness and doesn’t claim to know the cause. <em>I’ve been maintaining, not learning</em> is offered as a legitimate answer.</p>
+          <p class="absent"><strong>Absent by design:</strong> any call to action aimed at retention.</p>
+        </div>
+      </article>
+
+      <article class="card screen">
+        <figure><img src="img/li-1g-reentry.webp" width="760" height="1655" loading="lazy" alt="Re-entry screen: 'Welcome back. It's been 14 months.' Where you were: 7 of 12 situations, Can. What's likely gone stale: 4 situations flagged, estimated, not tested. What's probably held: 3 situations. Buttons: Check where you actually are, and Just start practising."></figure>
+        <div>
+          <div class="screen-head"><h3>1g · Re-entry at 14 months</h3><span class="chip chip-ev">Evidenced</span></div>
+          <p>Where you were, what has likely gone stale and what probably held, with the stale set marked <em>estimated, not tested</em>.</p>
+          <p>S.P. went from A2, through a multi-year break, to B1, and lost nothing. The screen is built for that learner.</p>
+          <p class="absent"><strong>Absent by design:</strong> a streak reset, a repair currency, “your progress has been saved.”</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">10 — Limits</span>
+      <h2>The open problem, and how this would be proved wrong</h2>
+      <div class="trio">
+        <div class="card">
+          <h3>What isn’t built</h3>
+          <p>Every screen depends on knowing a learner’s true state, and that can’t be obtained by asking. Across three formats in 48 hours, A.R.’s self-ratings shifted and once contradicted themselves; S.P.’s, grounded in weekly real use, didn’t move. The assessment is specified in principle only.</p>
+        </div>
+        <div class="card">
+          <h3>How it would be tested</h3>
+          <p>Twelve weeks against a conventional gamified control, with unaided production as the outcome: situations handled cold, not sessions completed or accuracy on prompted exercises.</p>
+        </div>
+        <div class="card">
+          <h3>The result that kills it</h3>
+          <p>Learners who are shown their capability has dropped quit rather than practise. Honesty would then be making the product worse. My own self-study points both ways: an accurate stagnation warning could prompt more effort, or a search for a different tool.</p>
+        </div>
+      </div>
+      <p class="callout">The reason no product ships an honest progress signal isn’t that designers haven’t thought of it. It’s that the signal’s correct output is sometimes “leave”.</p>
+
+      <h3 style="margin-top:48px;">Limitations and disclosure</h3>
+      <ul class="plain-list prose" style="margin-top:10px;">
+        <li>Six participants, one of whom is me. Four of the six used the same product.</li>
+        <li>Self-reported capability was never independently tested.</li>
+        <li>A key figure in my self-study data was misattributed during analysis and corrected on review.</li>
+        <li>No part of the concept has been validated with users.</li>
+      </ul>
+
+      <h3 style="margin-top:48px;">Research papers cited in the tables</h3>
+      <ul class="refs">
+        <li>Kim, J., &amp; Castelli, D. M. (2021). Effects of gamification on behavioral change in education: A meta-analysis. <em>International Journal of Environmental Research and Public Health, 18</em>(7), 3550. <a href="https://doi.org/10.3390/ijerph18073550" target="_blank" rel="noopener noreferrer">doi.org/10.3390/ijerph18073550</a></li>
+        <li>Mekler, E. D., Brühlmann, F., Tuch, A. N., &amp; Opwis, K. (2017). Towards understanding the effects of individual gamification elements on intrinsic motivation and performance. <em>Computers in Human Behavior, 71</em>, 525–534. <a href="https://doi.org/10.1016/j.chb.2015.08.048" target="_blank" rel="noopener noreferrer">doi.org/10.1016/j.chb.2015.08.048</a></li>
+        <li>Li, L., Hew, K. F., &amp; Du, J. (2024). Gamification enhances student intrinsic motivation, perceptions of autonomy and relatedness, but minimal impact on competency: A meta-analysis and systematic review. <em>Educational Technology Research and Development, 72</em>(2), 765–796. <a href="https://doi.org/10.1007/s11423-023-10337-7" target="_blank" rel="noopener noreferrer">doi.org/10.1007/s11423-023-10337-7</a></li>
+        <li>Peters, D., Calvo, R. A., &amp; Ryan, R. M. (2018). Designing for motivation, engagement and wellbeing in digital experience. <em>Frontiers in Psychology, 9</em>, 797. <a href="https://doi.org/10.3389/fpsyg.2018.00797" target="_blank" rel="noopener noreferrer">doi.org/10.3389/fpsyg.2018.00797</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap pager">
+      <a href="insurenivaran.html">← Previous: InsureNivaran</a>
+      <a href="index.html#work">All work</a>
+      <a href="eventplus.html">Next: EventPlus →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <span>© 2026 Arul K Murthy</span>
+      <span><a href="mailto:arulkmurthy@gmail.com">arulkmurthy@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
