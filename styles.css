@@ -144,6 +144,7 @@ a.work-card:hover h3 { color: var(--accent); }
   display: inline-block; margin-top: 18px;
   color: var(--accent); font-weight: 600; font-size: 0.95rem;
 }
+.card-wide { grid-column: 1 / -1; }
 .card-progress { border: 1.5px dashed var(--hairline); box-shadow: none; background: transparent; }
 
 /* ---------- chips ---------- */
